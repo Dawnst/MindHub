@@ -458,8 +458,9 @@ footer .wrap{display:flex;gap:40px;flex-wrap:wrap;align-items:flex-start}
       <span class="logo"><svg class="icon"><use href="#i-grid"/></svg></span>MindHub
     </a>
     <nav class="nav-links" id="navLinks">
-      <a href="#pages">功能全景</a>
       <a href="#ai">AI 助手</a>
+      <a href="#hl">核心亮点</a>
+      <a href="#pages">功能全景</a>
       <a href="#arch">架构</a>
       <a href="#traits">工程特点</a>
       <a href="#roadmap">后续规划</a>
@@ -510,19 +511,6 @@ footer .wrap{display:flex;gap:40px;flex-wrap:wrap;align-items:flex-start}
     </div>
   </section>
 
-  <!-- ============ 七大页面 ============ -->
-  <section class="sec" id="pages">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <div class="sec-eyebrow">功能全景 · Pages</div>
-        <h2>七大页面，每件事都有归宿</h2>
-        <p>从今天的一件待办，到一生的目标节点 —— 页面各司其职，数据互相打通。</p>
-      </div>
-      <div class="mrows" id="pagesGrid"></div>
-      <p class="pages-more reveal">还有 <b>回收站</b>（目标 / 项目 / 行动三档软删可恢复）、<b>标签体系</b>、<b>全局搜索式快捷添加</b>、<b>亮暗主题与外观自定义</b>等系统能力贯穿其中。</p>
-    </div>
-  </section>
-
   <!-- ============ AI ============ -->
   <section class="sec" id="ai">
     <div class="wrap">
@@ -554,6 +542,31 @@ footer .wrap{display:flex;gap:40px;flex-wrap:wrap;align-items:flex-start}
         </div>
         <div class="ai-caps" id="aiCaps"></div>
       </div>
+    </div>
+  </section>
+
+  <!-- ============ 核心亮点 ============ -->
+  <section class="sec" id="hl">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-eyebrow">核心亮点 · Highlights</div>
+        <h2>一眼看懂 MindHub</h2>
+        <p>六个理由，让它成为你每天打开的那一个。</p>
+      </div>
+      <div class="traits-grid" id="hlGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ 七大页面 ============ -->
+  <section class="sec" id="pages">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-eyebrow">功能全景 · Pages</div>
+        <h2>七大页面，每件事都有归宿</h2>
+        <p>从今天的一件待办，到一生的目标节点 —— 页面各司其职，数据互相打通。</p>
+      </div>
+      <div class="mrows" id="pagesGrid"></div>
+      <p class="pages-more reveal">还有 <b>回收站</b>（目标 / 项目 / 行动三档软删可恢复）、<b>标签体系</b>、<b>全局搜索式快捷添加</b>、<b>亮暗主题与外观自定义</b>等系统能力贯穿其中。</p>
     </div>
   </section>
 
@@ -741,6 +754,20 @@ $('#aiCaps').innerHTML = AI_CAPS.map((a,i)=>`
   </div>`).join('');
 
 $('#traitsGrid').innerHTML = TRAITS.map((t,i)=>`
+  <div class="tcard reveal" style="--ic:${t.c};transition-delay:${i*45}ms">
+    <div class="tcard-ic">${icon(t.ic)}</div>
+    <h4>${t.name}</h4><p>${t.d}</p>
+  </div>`).join('');
+
+const HIGHLIGHTS = [
+  {ic:'shield', c:'#059669', name:'数据离线保存',       d:'一切都在你的电脑上，不联网也能用。不上传、不窥探，隐私零顾虑。'},
+  {ic:'spark',  c:'#E11D48', name:'AI 智能体 · Hermes', d:'每天做了什么自动总结，还能排期建议、任务拆解，一句话搞定。'},
+  {ic:'cal',    c:'#007AFF', name:'从未来到当下',       d:'日程、待办、专注一条线；钉钉 / CalDAV 日程自动汇入，清晰过好每一天。'},
+  {ic:'chart',  c:'#CA8A04', name:'多维度时间分析',     d:'你的时间去哪了？用时统计、年度热力图、完成趋势，一眼看清。'},
+  {ic:'bell',   c:'#FF453A', name:'准时提醒，不催不吵', d:'开始前准时提醒；想推就推，推迟档位随你选，安排永远由你掌控。'},
+  {ic:'bak',    c:'#0284C7', name:'每日自动备份',       d:'备份 + 回收站双保险，误删不怕、随时找回，数据安全感拉满。'},
+];
+$('#hlGrid').innerHTML = HIGHLIGHTS.map((t,i)=>`
   <div class="tcard reveal" style="--ic:${t.c};transition-delay:${i*45}ms">
     <div class="tcard-ic">${icon(t.ic)}</div>
     <h4>${t.name}</h4><p>${t.d}</p>
